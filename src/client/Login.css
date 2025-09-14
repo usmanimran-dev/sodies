@@ -1,0 +1,29 @@
+.login {
+	width: 30%;
+}
+
+.form-floating label {
+	/* Fix bootstrap dark mode */
+	color: rgba(var(--bs-body-color-rgb), 0.65);
+}
+
+.form-floating label::after {
+	background-color: rgba(40, 40, 40, 0) !important;
+}
+
+.login .form-floating input {
+	background: #28282880;
+	border: none;
+}
+
+.login .form-floating input:focus {
+	background: #28282880;
+	box-shadow: none;
+	border: none;
+}
+
+.login .input-group button {
+	line-height: 100% !important;
+	background: #28282880 !important;
+	border: none;
+}

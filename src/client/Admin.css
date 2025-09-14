@@ -1,0 +1,45 @@
+.admin-box {
+    color: white;
+    margin-bottom: 10px;
+    min-width: 300px;
+    padding: 5px;
+    padding-left: 10px;
+    background: #28282880;
+    border-radius: 8px;
+    font-size: 19px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.modal-admin .cat input {
+    max-width: 98%;
+}
+
+.modal-admin .cat input:focus {
+    background: rgba(40, 40, 40, 0.90);
+    box-shadow: none;
+    border-color: rgba(241, 241, 241, 0.53);
+}
+
+.modal-blur {
+    backdrop-filter: blur(8px);
+    background-color: rgba(0, 0, 0, 0.25);
+}
+
+.modal-content {
+    background: rgba(37, 58, 80, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+select option {
+    background-color: rgba(40, 40, 40, 1);
+}
+
+.modal-admin table:not(caption) *:not(option) {
+    background-color: transparent;
+}
+
+.modal-admin input {
+    background: rgba(40, 40, 40, 0.70);
+}
