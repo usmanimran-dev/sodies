@@ -1,5 +1,4 @@
 import { Route, Routes } from "react-router-dom";
-import Admin from "./Admin";
 import Login from "./Login";
 import Panel from "./Panel";
 import "../../node_modules/bootstrap/dist/css/bootstrap.css";
@@ -14,7 +13,6 @@ function App() {
     return (
         <Routes>
             <Route path="/" element={<Panel />} />
-            <Route path="/admin" element={<Admin />} />
         </Routes>
     );
 }

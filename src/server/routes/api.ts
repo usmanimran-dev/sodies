@@ -1,7 +1,8 @@
 import express, { Request, Response, NextFunction } from 'express';
 import jwt from "jsonwebtoken";
 import * as Data from "../data";
-import twilioRouter, {LoadTwilio} from "./twilio";
+import twilioRouter, { LoadTwilio } from "./twilio";
+import aiRouter from "./ai";
 import { IUser } from "@/shared/types";
 import axios from "axios";
 
@@ -57,6 +58,9 @@ router.get("/callConnectedDuration", (_req, res) => {
     res.send(Data.data.callConnectedDuration);
 });
 
+// Placeholder AI endpoints (public for now; add auth/webhook validation later)
+router.use("/ai", aiRouter);
+
 router.get("/twiml", (req, res) => {
     res.send("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
         "<Response>\n" +
@@ -101,7 +105,7 @@ router.post("/settings", (req: CustomRequest, res) => {
         delete req.body.users;
         Data.writeOver(req.body);
         res.status(200).send("Ok");
-        console.log('Reloading twilio...');
+        console.log("Reloading twilio...");
         LoadTwilio();
     } else {
         res.status(403).send("Access denied");
@@ -110,31 +114,6 @@ router.post("/settings", (req: CustomRequest, res) => {
 
 router.get("/user", (req: CustomRequest, res) => {
     res.json(Data.data.users.find((u) => u.username === req.user?.username));
-});
-
-router.post("/user", (req: CustomRequest, res) => {
-    if (req.user?.isAdmin) {
-        res.json(Data.addUser(req.body));
-    } else {
-        res.status(403).send("Access denied");
-    }
-});
-
-router.delete("/user/:id", (req: CustomRequest, res) => {
-    if (req.user?.isAdmin) {
-        Data.removeUser(Number(req.params.id));
-        res.status(200).send("Ok");
-    } else {
-        res.status(403).send("Access denied");
-    }
-});
-
-router.get("/users", (req: CustomRequest, res) => {
-    if (req.user?.isAdmin) {
-        res.json(Data.data.users);
-    } else {
-        res.status(403).send("Access denied");
-    }
 });
 
 router.use("/twilio", twilioRouter);

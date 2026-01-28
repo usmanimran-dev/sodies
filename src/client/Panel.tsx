@@ -8,7 +8,6 @@ import type { ICall, IUser } from "@/shared/types";
 import { type TwilioError } from "@twilio/voice-sdk/es5/twilio/errors";
 import "./Panel.css";
 import { format } from "date-fns";
-import { formatDuration } from "@/client/Admin";
 
 function Panel() {
     const navigate = useNavigate();
@@ -21,6 +20,8 @@ function Panel() {
     const [device, setDevice] = useState<Device | null>(null);
     const [call, setCall] = useState<Call | null>(null);
     const [calls, setCalls] = useState<ICall[]>([]);
+    const [aiResponse] = useState("Awaiting AI response...");
+    const [transcript] = useState<string[]>(["Transcript will appear here after the call."]);
 
     const token = localStorage.getItem("token") as string | null;
     if (!token) {
@@ -223,16 +224,8 @@ function Panel() {
         }
     };
 
-    const gotoAdminPanel = () => {
-        navigate("/admin");
-    };
-
     if (!user.phone) {
-        if (user.isAdmin) {
-            gotoAdminPanel();
-        } else {
-            setError("Phone number not set");
-        }
+        setError("Phone number not set");
     }
 
     return (
@@ -243,12 +236,7 @@ function Panel() {
                     <div className="justify-content-between mt-1">
                         <Icon.Person />
                         <span>{user.username}</span>
-                        {(user.isAdmin && (
-                            <>
-                                <Icon.Shield className="ms-auto" cursor="pointer" onClick={gotoAdminPanel} />
-                                <Icon.BoxArrowRight className="ms-2" cursor="pointer" onClick={logout} />
-                            </>
-                        )) || <Icon.BoxArrowRight className="ms-auto" cursor="pointer" onClick={logout} />}
+                        <Icon.BoxArrowRight className="ms-auto" cursor="pointer" onClick={logout} />
                     </div>
                     <div>
                         <Icon.Telephone />
@@ -261,17 +249,8 @@ function Panel() {
                 </div>
             </div>
 
-            <div
-                className="panel-r"
-                style={{
-                    position: "absolute",
-                    top: "20%",
-                    left: "75%",
-                    width: "400px",
-                    height: "600px",
-                }}
-            >
-                <div className="table-responsive" style={{ maxHeight: "100%" }}>
+            <div className="panel-r" style={{ position: "absolute", top: "20%", left: "75%", width: "400px", height: "600px" }}>
+                <div className="table-responsive" style={{ maxHeight: "45%" }}>
                     <table className="table table-hover">
                         <thead className="table-dark">
                             <tr>
@@ -281,7 +260,6 @@ function Panel() {
                                 <th>Duration</th>
                             </tr>
                         </thead>
-
                         <tbody>
                             {calls.map((call) => (
                                 <tr key={calls.indexOf(call)}>
@@ -290,11 +268,25 @@ function Panel() {
                                     </td>
                                     <td>{format(call.date, "HH:mm")}</td>
                                     <td>{call.to}</td>
-                                    <td>{formatDuration(call.duration)}</td>
+                                    <td>{`${Math.floor(call.duration / 60)}m ${call.duration % 60}s`}</td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
+                </div>
+                <div className="mt-3">
+                    <div className="bg-dark text-light p-2 rounded">
+                        <strong>AI Response</strong>
+                        <p className="mb-0 mt-1 text-secondary">{aiResponse}</p>
+                    </div>
+                    <div className="bg-dark text-light p-2 rounded mt-2" style={{ maxHeight: "180px", overflowY: "auto" }}>
+                        <strong>Transcript</strong>
+                        <ul className="mt-2 mb-0 text-secondary">
+                            {transcript.map((line, index) => (
+                                <li key={`${line}-${index}`}>{line}</li>
+                            ))}
+                        </ul>
+                    </div>
                 </div>
             </div>
         </>
